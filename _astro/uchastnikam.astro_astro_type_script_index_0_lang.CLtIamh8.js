@@ -1,0 +1,1 @@
+import{n as e}from"./events.q24pT6Vv.js";var t=[...document.querySelectorAll(`.terms li`)],n=t.find(t=>!t.dataset.to||t.dataset.to>=e());t.forEach(e=>{e.classList.toggle(`now`,e===n),e.classList.toggle(`gone`,t.indexOf(e)<t.indexOf(n))});

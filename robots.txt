@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&etext
+
+Sitemap: https://sek0r.github.io/rec-site/sitemap.xml

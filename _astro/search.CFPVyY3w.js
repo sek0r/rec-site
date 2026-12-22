@@ -1,1 +1,0 @@
-var e=e=>e.toLowerCase().replaceAll(`ё`,`е`).replaceAll(`№`,``).replace(/\s+/g,` `).trim(),t=(t,n)=>e(t).split(` `).every(e=>n.includes(e));export{e as n,t};

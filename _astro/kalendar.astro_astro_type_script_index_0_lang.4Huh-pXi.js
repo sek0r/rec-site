@@ -1,1 +1,0 @@
-import{t as e}from"./raceDates.DcgO8fjI.js";document.querySelectorAll(`.years input`).forEach(e=>{e.onchange=()=>history.replaceState(null,``,`?season=`+e.value)}),e(document.querySelectorAll(`.calendar [data-date]`));

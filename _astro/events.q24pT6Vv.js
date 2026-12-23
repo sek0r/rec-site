@@ -1,1 +1,0 @@
-var e=(e=new Date)=>e.toLocaleDateString(`sv-SE`,{timeZone:`Europe/Moscow`}),t=(e,t)=>t[e%10==1&&e%100!=11?0:e%10>=2&&e%10<=4&&(e%100<10||e%100>=20)?1:2];export{e as n,t};

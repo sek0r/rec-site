@@ -11,7 +11,7 @@ addEventListener('fetch', (e) => {
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const old = await cache.match(request);
     if (old && request.url.includes('/rec-site/_astro/')) return old; // имя меняется вместе с содержимым
-    const fresh = fetch(request).then(async (res) => { if (res.ok) await cache.put(request, res.clone()); return res; });
+    const fresh = fetch(request).then(async (res) => { if (res.ok) await cache.put(request, res.clone()).catch(() => {}); return res; }); // память заполнена — показываем без сохранения
     if (!old) return fresh;
     e.waitUntil(fresh.catch(() => {}));
     return old;

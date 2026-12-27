@@ -1,13 +1,25 @@
 // Повторный заход: картинки и шрифты — сразу из памяти браузера, свежая копия догружается следом (замена файла видна со второго открытия).
-// Страницы и видео идут мимо: страницы всегда свежие. shortcut: старые файлы из памяти не убираем; понадобится — сменить имя CACHE и удалить прежнее.
+// Видео: начало — из памяти, если его туда положил Base.astro, остальное из сети. Страницы идут мимо: они всегда свежие.
+// shortcut: старые файлы из памяти не убираем; понадобится — сменить имя CACHE и удалить прежнее.
 const CACHE = 'rec-1';
 addEventListener('install', (e) => {
   skipWaiting();
   e.addRoutes?.({ condition: { requestMode: 'navigate' }, source: 'network' }).catch(() => {}); // переход не ждёт запуска этого файла
 });
+/** Браузер просит видео кусками и на короткий ответ сам приходит за следующим. */
+async function film(request) {
+  const [, from, to] = /bytes=(\d+)-(\d*)/.exec(request.headers.get('range') ?? '') ?? [];
+  const start = from && await caches.open(CACHE).then((c) => c.match(request.url)).catch(() => {});
+  if (!start) return fetch(request);
+  const blob = await start.blob();
+  if (+from >= blob.size) return fetch(request);
+  const end = Math.min(to ? +to + 1 : blob.size, blob.size);
+  return new Response(blob.slice(+from, end), { status: 206, headers: { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Length': end - from, 'Content-Range': `bytes ${from}-${end - 1}/${start.headers.get('X-Size')}` } });
+}
 addEventListener('fetch', (e) => {
   const { request } = e;
-  if (!['image', 'font'].includes(request.destination) || !request.url.startsWith(registration.scope)) return;
+  if (!['image', 'font', 'video'].includes(request.destination) || !request.url.startsWith(registration.scope)) return;
+  if (request.destination === 'video') return e.respondWith(film(request));
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const old = await cache.match(request);
     if (old && request.url.includes('/rec-site/_astro/')) return old; // имя меняется вместе с содержимым
